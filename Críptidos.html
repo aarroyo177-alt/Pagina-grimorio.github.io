@@ -1,0 +1,153 @@
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grimorio-Críptidos</title>
+  <style>
+    @font-face {
+      font-family: 'Celta Título'; 
+      src: url(CELTG___.TTF); 
+      font-weight: normal; 
+      font-style: normal;
+    }
+    body {
+      background-color: black; 
+      color: white; 
+      font-family: Georgia, 'Times New Roman', Times, serif; 
+      padding-left: 100px; 
+      padding-right: 100px;
+    }
+    h1{
+      font-family: 'Celta Título', serif;
+      font-size: 100px;
+      color: hwb(203 51% 15%); 
+      margin-bottom: 30px;
+    }
+
+    .nav-home-icon {
+    position: absolute; 
+    left: 0; 
+    top: 50%; 
+    transform: translateY(-50%); 
+}
+
+    .header-nav-container {
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    
+    max-width: 1200px; 
+    margin: 50px auto 30px auto; 
+    padding: 0 30px; 
+}
+
+.page-title {
+    font-family: 'Celta Título', serif;
+    font-size: 100px;
+    color: hwb(59 51% 15%); 
+    margin: 0; 
+    text-align: center;
+}
+
+.nav-left {
+    display: flex; 
+    gap: 10px; 
+}
+
+.nav-btn img {
+    width: 100px; 
+    height: 100px;
+    filter: invert(100%) grayscale(50%); 
+    transition: filter 0.3s;
+}
+
+.nav-btn:hover img {
+    filter: invert(100%); 
+}
+
+.criatura-estandarte {
+    display: block; 
+    text-decoration: none;
+    color: white;
+    text-align: center;
+    position: relative; 
+    transition: transform 0.3s ease, filter 0.3s ease; 
+}
+
+.criatura-estandarte:hover {
+    transform: translateY(-10px); 
+    filter: brightness(1.2);      
+    z-index: 10;                  
+}
+
+.criaturas-grid {
+    display: grid; 
+    grid-template-columns: repeat(5, 1fr); 
+    max-width: 1400px; 
+    margin: 0 auto; 
+    gap: 30px; 
+}
+
+.nav-home-icon {
+    position: fixed; 
+    left: 30px; 
+    top: 50px; 
+    z-index: 1000; 
+}
+
+
+
+</style>    
+</head>
+
+<body>
+
+     <a href="Grimorio Página Principal.html" class="nav-btn nav-home-icon"> 
+        <img src="Centro Página Inicial.png" alt="Página Principal">
+    </a>
+
+<header class="header-nav-container">
+    
+    <a href="Monstruos.html" class="nav-btn nav-arrow-left">
+        <img src="Flecha Izquierda Prueba.png" alt="Categoría Anterior">
+    </a>
+</nav>
+
+    <h1 class="page-title">Criptidos</h1>
+    
+    <nav class="nav-right">
+        <a href="Brujas.html" class="nav-btn nav-arrow-right">
+            <img src="Flecha Derecha Prueba.png" alt="Siguiente Categoría">
+        </a>
+    </nav>
+
+</header>
+
+    <center>
+<div class="criaturas-grid"> 
+
+    <a href="https://es.wikipedia.org/wiki/Llorona"; target="_blank" class="criatura-estandarte">
+    <img src="Chupacabras Ícono.png" width="220" lang="220" alt="Haz clic para ir a Críptidos">
+    </a>
+
+    <a href="https://es.wikipedia.org/wiki/Llorona"; target="_blank" class="criatura-estandarte">
+    <img src="Diablo Jersey Ícono.png" width="220" lang="220" alt="Haz clic para ir a Críptidos">
+    </a>
+
+    <a href="https://es.wikipedia.org/wiki/Llorona"; target="_blank" class="criatura-estandarte">
+    <img src="Lago Ness Ícono.png" width="220" lang="220" alt="Haz clic para ir a Críptidos">
+    </a>
+
+    <a href="https://es.wikipedia.org/wiki/Llorona"; target="_blank" class="criatura-estandarte">
+    <img src="Mothman Ícono.png" width="220" lang="220" alt="Haz clic para ir a Críptidos">
+    </a>
+
+    <a href="https://es.wikipedia.org/wiki/Llorona"; target="_blank" class="criatura-estandarte">
+    <img src="Wendigo Ícono.png" width="220" lang="220" alt="Haz clic para ir a Críptidos">
+    </a>
+
+</div>
+    </center>
+
+</body>
+</html>

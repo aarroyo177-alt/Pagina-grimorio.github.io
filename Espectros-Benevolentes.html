@@ -1,0 +1,149 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grimorio - Espectros Maliciosos</title>
+    <style>
+        /* Definición de la Fuente Celta */
+        @font-face {
+            font-family: 'Celta Título'; 
+            src: url(CELTG___.TTF); /* Asegúrate de que esta ruta sea correcta */
+            font-weight: normal; 
+            font-style: normal;
+        }
+
+        /* Estilos Base del Cuerpo */
+        body {
+            background-color: black; 
+            color: white; 
+            font-family: Georgia, 'Times New Roman', Times, serif; 
+            padding-left: 100px; 
+            padding-right: 100px;
+        }
+
+        /* Contenedor de la Barra de Navegación Superior */
+        .header-nav-container {
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            max-width: 1200px; 
+            margin: 50px auto 0 auto; 
+            padding: 0 30px; 
+        }
+        
+        /* Contenedor de Título y Subtítulo */
+        .title-group {
+            text-align: center;
+            flex-grow: 1; /* Permite que ocupe el espacio central */
+            margin: 0 20px; /* Margen para no chocar con las flechas */
+        }
+
+        /* Título Principal */
+        .page-title {
+            font-family: 'Celta Título', serif;
+            font-size: 100px;
+            color: #658BA8; /* Color Azul para Espectros (equivalente a hwb(203 51% 15%)) */
+            margin: 0; 
+        }
+
+        /* Subtítulo Maliciosos */
+        .subtitle-celta {
+            font-family: 'Celta Título', serif;
+            font-size: 40px; 
+            color: #658BA8; 
+            margin-top: -10px; 
+            margin-bottom: 30px; /* Espacio debajo del subtítulo */
+            text-transform: uppercase;
+            letter-spacing: 5px; 
+        }
+
+        /* Botón de Navegación (Flechas) */
+        .nav-btn {
+            display: block;
+            text-decoration: none;
+        }
+
+        .nav-btn img {
+            width: 100px; 
+            height: 100px;
+            filter: invert(100%) grayscale(50%); /* Icono gris claro */
+            transition: filter 0.3s;
+        }
+
+        .nav-btn:hover img {
+            filter: invert(100%); /* Icono blanco puro al pasar el ratón */
+        }
+        
+        /* Icono de Casa (Fijo) */
+        .nav-home-icon {
+            position: fixed; 
+            left: 30px; 
+            top: 50px; 
+            z-index: 1000; 
+        }
+
+        /* Grid de Criaturas */
+        .criaturas-grid {
+            display: grid; 
+            grid-template-columns: repeat(5, 1fr); 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            gap: 30px; 
+            text-align: center; /* Asegura el centrado del grid */
+        }
+
+        .criatura-estandarte {
+            display: block; 
+            text-decoration: none;
+            color: white;
+            text-align: center;
+            position: relative; 
+            transition: transform 0.3s ease, filter 0.3s ease; 
+        }
+
+        .criatura-estandarte img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .criatura-estandarte:hover {
+            transform: translateY(-10px); 
+            filter: brightness(1.2); 
+            z-index: 10; 
+        }
+
+    </style> 
+</head>
+
+<body>
+
+    <a href="index.html" class="nav-btn nav-home-icon"> 
+        <img src="Centro Página Inicial.png" alt="Página Principal">
+    </a>
+
+    <header class="header-nav-container">
+        
+        <a href="Espectros-Indiferentes.html" class="nav-btn nav-arrow-left"> <img src="Flecha Izquierda Prueba.png" alt="Subcategoría Anterior">
+        </a>
+
+        <div class="title-group">
+            <h1 class="page-title">Espectros</h1>
+            <div class="subtitle-celta">Benevolentes</div>
+        </div>
+        
+        <a href="Espectros-Maliciosos.html" class="nav-btn nav-arrow-right"> <img src="Flecha Derecha Prueba.png" alt="Subcategoría Siguiente">
+        </a>
+        
+    </header>
+
+    <div class="criaturas-grid"> 
+
+        <a href="laplanchada.html" target="_blank" class="criatura-estandarte">
+            <img src="La Planchada Ícono.png" width="220" alt="La Planchada">
+        </a>
+
+    </div>
+
+</body>
+</html>

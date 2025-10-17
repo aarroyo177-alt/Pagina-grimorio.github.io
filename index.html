@@ -1,0 +1,512 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grimorio</title>
+    <style>
+        @font-face {
+            font-family: 'Celta Título'; 
+            src: url(CELTG___.TTF); 
+            font-weight: normal; 
+            font-style: normal;
+        }
+        
+        body {
+            background-color: black; 
+            color: white; 
+            font-family: Georgia, 'Times New Roman', Times, serif; 
+            padding-left: 100px; 
+            padding-right: 100px;
+        }
+        
+        h1 {
+            font-family: 'Celta Título', serif;
+            font-size: 100px;
+            text-align: center; 
+            color: #C0C0C0; 
+            margin-bottom: 30px;
+        }
+
+        .descripcion { 
+            text-align: center;
+            font-size: 1.2em;
+            margin-top: 0px; 
+            color: #AAAAAA; 
+            max-width: 800px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            margin-bottom: 30px; 
+        }
+
+        /* LAYOUT PRINCIPAL */
+        .main-content-layout {
+            display: flex; 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            gap: 40px; 
+            padding: 20px 0;
+            margin-top: 50px; 
+        }
+        
+        /* DISEÑO GRID DE BOTONES */
+        .botones-grid {
+            flex-grow: 1; 
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 10px; 
+            padding-bottom: 0; 
+        }
+        
+        /* ESTILO BASE DEL BOTÓN/ESTANDARTE */
+        .boton-categoria {
+            display: block; 
+            text-decoration: none; 
+            color: white; 
+            text-align: center; 
+            transition: transform 0.3s; 
+            position: relative; 
+        }
+        
+        /* Contenedor visual del estandarte (para los que tienen submenú) */
+        .estandarte-visual {
+            display: block;
+            text-decoration: none;
+            color: white;
+        }
+        
+        .boton-categoria img, .estandarte-visual img {
+            width: 100%; 
+            height: auto;
+            display: block;
+            filter: brightness(0.8) grayscale(0.2); 
+            border: 1px solid #444; 
+            transition: filter 0.3s;
+        }
+
+        .etiqueta-boton {
+            display: block;
+            padding: 5px 0;
+            font-family: Arial, sans-serif; 
+            font-size: 1.1em;
+            text-transform: uppercase;
+        }
+        
+        /* HOVER: Levantamiento e Iluminación */
+        .boton-categoria:hover {
+            transform: translateY(-5px); 
+        }
+        .boton-categoria:hover img, .estandarte-visual:hover img {
+            filter: brightness(1.2) grayscale(0.0); 
+        }
+
+        /* --- ESTILOS DEL DROPDOWN BASE --- */
+        .subcategoria-dropdown {
+            position: absolute; 
+            bottom: 100%;        
+            left: 0;
+            width: 100%;        
+            padding: 10px 0;
+            
+            opacity: 0; 
+            visibility: hidden;
+            transition: opacity 0.3s, transform 0.3s; 
+            transform: translateY(10px); 
+            z-index: 10; 
+        }
+        
+        /* CLAVE: REGLA DE HOVER PARA DESPLEGAR EL MENÚ */
+        .boton-categoria:hover .subcategoria-dropdown {
+            opacity: 1; 
+            visibility: visible;
+            transform: translateY(-5px); 
+        }
+        
+        /* --- ESTILOS ESPECÍFICOS POR CATEGORÍA --- */
+        
+        /* ESPECTROS (Azul) */
+        .espectros-dropdown {
+            background-color: #5b7da8; 
+            border: 1px solid #486a90;
+            border-radius: 5px 5px 0 0; 
+        }
+        
+        /* MONSTRUOS (Marrón) */
+        .monstruos-dropdown {
+            background-color: #9e754f; 
+            border: 1px solid #7d5e3f;
+            border-radius: 5px 5px 0 0; 
+        }
+        
+        /* CRÍPTIDOS (Verde/Oliva) */
+        .criptidos-dropdown {
+            background-color: #a4ad67; 
+            border: 1px solid #7c854c;
+            border-radius: 5px 5px 0 0; 
+        }
+        
+        /* BRUJERÍA (Púrpura/Grisáceo) */
+        .brujeria-dropdown {
+            background-color: #7d7294; 
+            border: 1px solid #645a76;
+            border-radius: 5px 5px 0 0; 
+        }
+
+        /* DEMONIOS (Rojo Oscuro/Granate) */
+        .demonios-dropdown {
+            background-color: #a85b63; 
+            border: 1px solid #904850;
+            border-radius: 5px 5px 0 0; 
+        }
+
+        /* AVISTAMIENTOS (Verde Oscuro/Oliva) */
+        .avistamientos-dropdown {
+            background-color: #6d967e; 
+            border: 1px solid #577864;
+            border-radius: 5px 5px 0 0; 
+        }
+
+        /* RELIQUIAS (Gris Azulado/Turquesa Oscuro) */
+        .reliquias-dropdown {
+            background-color: #649a91; 
+            border: 1px solid #538078;
+            border-radius: 5px 5px 0 0; 
+        }
+        
+        /* CRIMINALES (Negro/Gris Oscuro) - NUEVA REGLA */
+        .criminales-dropdown {
+            background-color: #8b5b78; /* Gris Oscuro/Negro más claro */
+            border: 1px solid #704c62;
+            border-radius: 5px 5px 0 0; 
+        }
+        
+        /* ESTILO DE LOS ENLACES DENTRO DE LOS DROPDOWNS */
+        .subcategoria-link {
+            display: block;
+            padding: 8px 15px;
+            text-decoration: none;
+            color: white;
+            text-align: center;
+            
+            font-family: Georgia, 'Times New Roman', Times, serif; 
+            font-size: 1em;
+            transition: background-color 0.2s;
+        }
+
+        /* HOVER ESPECÍFICO POR CATEGORÍA */
+        .espectros-dropdown .subcategoria-link:hover {
+            background-color: #486a90; 
+        }
+        .monstruos-dropdown .subcategoria-link:hover {
+            background-color: #7d5e3f; 
+        }
+        .criptidos-dropdown .subcategoria-link:hover {
+            background-color: #7c854c; 
+        }
+        .brujeria-dropdown .subcategoria-link:hover {
+            background-color: #645a76; 
+        }
+        .demonios-dropdown .subcategoria-link:hover {
+            background-color: #904850; 
+        }
+        .avistamientos-dropdown .subcategoria-link:hover {
+            background-color: #577864; 
+        }
+        .reliquias-dropdown .subcategoria-link:hover {
+            background-color: #538078; 
+        }
+        .criminales-dropdown .subcategoria-link:hover {
+            background-color: #704c62; /* Tono de hover Negro/Gris Oscuro */
+        }
+        
+        /* --- ESTILOS DE SIDEBAR, FOROS Y BÚSQUEDA (sin cambios) --- */
+        .sidebar {
+            width: 300px; 
+            flex-shrink: 0; 
+            padding-top: 20px; 
+        }
+        .caso-semanal {
+            background-color: #1c1c1c; 
+            border: none; 
+            padding: 15px; 
+            margin-bottom: 30px; 
+            text-align: center; 
+        }
+        .caso-semanal h2 {
+            font-size: 1.5em; 
+            color: white; 
+            margin: 0 0 5px 0; 
+            padding-left: 0; 
+            text-align: center; 
+        }
+        .caso-semanal p {
+            color: #888;
+            font-size: 0.9em;
+            padding-left: 0;
+            margin-top: 0;
+            margin-bottom: 15px; 
+        }
+        .caso-semanal button {
+            background-color: transparent; 
+            color: white; 
+            border: 1px solid #555; 
+            padding: 8px 12px;
+            margin: 0 5px; 
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .caso-semanal button:hover {
+            background-color: #440000;
+        }
+        .foros-container {
+            background-color: #1c1c1c; 
+            padding: 15px; 
+            text-align: center; 
+        }
+        .foros-container h3 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #ccc;
+            font-size: 1em;
+            padding: 0; 
+        }
+        .botones-foro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; 
+            gap: 8px; 
+        }
+        .foro-btn {
+            display: block;
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 8px 4px;
+            text-decoration: none;
+            font-size: 0.9em; 
+            border: 1px solid #555;
+            transition: background-color 0.2s;
+            font-family: Arial, sans-serif; 
+        }
+        .foro-btn:hover {
+            background-color: #444; 
+        }
+        .menu-filtro-container {
+            position: fixed; 
+            top: 20px; 
+            left: 30px; 
+            z-index: 1000; 
+        }
+        .menu-toggle-btn {
+            background-color: #2a0000; 
+            color: #f0f0f0; 
+            border: 2px solid #550000;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 1em;
+            font-family: 'Lucida Console', 'Courier New', monospace; 
+            text-transform: uppercase;
+            border-radius: 4px; 
+            transition: background-color 0.3s;
+        }
+        .menu-toggle-btn:hover {
+            background-color: #440000;
+        }
+        .menu-dropdown {
+            position: absolute; 
+            left: 0;
+            margin-top: 10px; 
+            background-color: #1a1a1a; 
+            border: 1px solid #444; 
+            min-width: 250px; 
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5);
+            padding: 10px 0;
+            display: none; 
+        }
+        .dropdown-item {
+            color: #f0f0f0;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block; 
+            font-family: Arial, sans-serif;
+            font-size: 0.9em;
+        }
+        .dropdown-item:hover {
+            background-color: #333;
+        }
+        .search-box {
+            padding: 5px 10px 10px;
+            border-bottom: 1px solid #444; 
+            margin-bottom: 10px;
+        }
+        .search-input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #555;
+            background-color: #000;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="menu-filtro-container">
+        <button class="menu-toggle-btn" onclick="toggleMenu()">
+            Búsqueda Avanzada
+        </button>
+        <div id="filtroDropdown" class="menu-dropdown">
+            <div class="search-box">
+                <input type="text" placeholder="Buscar por nombre..." class="search-input">
+            </div>
+            <a href="indice-alfabetico.html" class="dropdown-item">Orden Alfabético (A-Z)</a>
+            <a href="mapa-global.html" class="dropdown-item">Mapa Mundial de Casos 🗺️</a>
+            <a href="tipologia.html" class="dropdown-item">Filtrar por Tipo</a>
+        </div>
+    </div>
+
+    <h1>Grimorio</h1>
+    <center>
+        <p class="descripcion">
+            Este grimorio digital reúne los secretos más oscuros y enigmáticos de la humanidad. Aquí encontrarás criaturas que desafían la razón, objetos malditos que han marcado destinos, lugares donde lo inexplicable se manifiesta y testimonios de lo sobrenatural que persisten a través del tiempo. Explora cada página y adéntrate en un archivo donde mito y realidad se entrelazan, esperando ser descubiertos.
+        </p>
+    </center>
+
+    <div class="main-content-layout">
+        <div class="botones-grid">
+
+            <div class="boton-categoria estandarte-espectros">
+                <a href="#" class="estandarte-visual"> 
+                    <img src="Estandarte Espectros.png" alt="Espectros">
+                    <span class="etiqueta-boton">ESPECTROS</span>
+                </a>
+                <div class="subcategoria-dropdown espectros-dropdown">
+                    <a href="espectros-benevolentes.html" class="subcategoria-link">Benevolentes</a>
+                    <a href="Espectros-Maliciosos.html" class="subcategoria-link">Maliciosos</a>
+                    <a href="espectros-indiferentes.html" class="subcategoria-link">Indiferentes</a>
+                    <a href="espectros-humanos-iluminados.html" class="subcategoria-link">Humanos Iluminados</a>
+                </div>
+            </div>
+
+            <div class="boton-categoria estandarte-monstruos">
+                <a href="#" class="estandarte-visual"> 
+                    <img src="Estandarte Monstruos.png" alt="Monstruos">
+                    <span class="etiqueta-boton">MONSTRUOS</span>
+                </a>
+                <div class="subcategoria-dropdown monstruos-dropdown">
+                    <a href="monstruos-clasicos.html" class="subcategoria-link">Clásicos</a>
+                    <a href="monstruos-cultura-popular.html" class="subcategoria-link">Cultura Popular</a>
+                    <a href="monstruos-bestias-mitologicas.html" class="subcategoria-link">Bestias Mitológicas</a>
+                </div>
+            </div>
+            
+            <div class="boton-categoria estandarte-criptidos">
+                <a href="#" class="estandarte-visual"> 
+                    <img src="Estandarte Críptidos.png" alt="Críptidos">
+                    <span class="etiqueta-boton">CRÍPTIDOS</span>
+                </a>
+                <div class="subcategoria-dropdown criptidos-dropdown">
+                    <a href="criptidos-terrestres.html" class="subcategoria-link">Criaturas Terrestres</a>
+                    <a href="criptidos-acuaticos.html" class="subcategoria-link">Habitantes de las Aguas</a>
+                    <a href="criptidos-alados.html" class="subcategoria-link">Seres Alados</a>
+                    <a href="criptidos-criptobotanica.html" class="subcategoria-link">Criptobotánica</a>
+                </div>
+            </div>
+            
+            <div class="boton-categoria estandarte-brujeria">
+                <a href="#" class="estandarte-visual"> 
+                    <img src="Estandarte Brujas.png" alt="Brujas">
+                    <span class="etiqueta-boton">BRUJERÍA</span>
+                </a>
+                <div class="subcategoria-dropdown brujeria-dropdown">
+                    <a href="brujeria-brujas.html" class="subcategoria-link">Brujas</a>
+                    <a href="brujeria-rituales.html" class="subcategoria-link">Rituales y Hechizos</a>
+                    <a href="brujeria-hierbas.html" class="subcategoria-link">Hierbas y Elíxires</a>
+                    <a href="brujeria-esotericas.html" class="subcategoria-link">Prácticas Esotéricas</a>
+                </div>
+            </div>
+            
+            <div class="boton-categoria estandarte-demonios">
+                <a href="#" class="estandarte-visual"> 
+                    <img src="Estandarte Demonios.png" alt="Demonios">
+                    <span class="etiqueta-boton">DEMONIOS</span>
+                </a>
+                <div class="subcategoria-dropdown demonios-dropdown">
+                    <a href="demonios-entidades.html" class="subcategoria-link">Demonios (Entidades)</a>
+                    <a href="demonios-pactos.html" class="subcategoria-link">Pactos y Posesiones</a>
+                    <a href="demonios-limbo.html" class="subcategoria-link">Entidades del Limbo</a>
+                </div>
+            </div>
+            
+            <div class="boton-categoria estandarte-avistamientos">
+                <a href="#" class="estandarte-visual"> 
+                    <img src="Estandarte Avitamiento.png" alt="Avistamientos">
+                    <span class="etiqueta-boton">AVISTAMIENTOS</span>
+                </a>
+                <div class="subcategoria-dropdown avistamientos-dropdown">
+                    <a href="avistamientos-extraterrestres.html" class="subcategoria-link">Extraterrestres</a>
+                    <a href="avistamientos-inexplicables.html" class="subcategoria-link">Casos Inexplicables</a>
+                    <a href="avistamientos-glitches.html" class="subcategoria-link">Glitches en la Realidad</a>
+                    <a href="avistamientos-ambientales.html" class="subcategoria-link">Misterios Ambientales</a>
+                </div>
+            </div>
+            
+            <div class="boton-categoria estandarte-reliquias">
+                <a href="#" class="estandarte-visual"> 
+                    <img src="Estandarte Reliquias.png" alt="Reliquias">
+                    <span class="etiqueta-boton">RELIQUIAS</span>
+                </a>
+                <div class="subcategoria-dropdown reliquias-dropdown">
+                    <a href="reliquias-objetos-malditos.html" class="subcategoria-link">Objetos Malditos</a>
+                    <a href="reliquias-lugares-embrujados.html" class="subcategoria-link">Lugares Embrujados</a>
+                    <a href="reliquias-zonas-naturales.html" class="subcategoria-link">Zonas Naturales</a>
+                </div>
+            </div>
+            
+            <div class="boton-categoria estandarte-criminales">
+                <a href="#" class="estandarte-visual"> 
+                    <img src="Estandarte Criminales.png" alt="Criminales">
+                    <span class="etiqueta-boton">CRIMINALES</span>
+                </a>
+                <div class="subcategoria-dropdown criminales-dropdown">
+                    <a href="criminales-perfiles.html" class="subcategoria-link">Perfiles Psicológicos</a>
+                    <a href="criminales-historicos.html" class="subcategoria-link">Crímenes Históricos</a>
+                    <a href="criminales-cultos.html" class="subcategoria-link">Cultos y Sectas</a>
+                </div>
+            </div>
+
+        </div>
+
+        <aside class="sidebar">
+            <div class="caso-semanal">
+                <h2 style="font-family: Arial, sans-serif; font-size: 2em; margin: 10px 0;">Yuki-onna</h2> 
+                <p style="padding-left: 15px; margin-top: -15px; color: #888;">Japón</p>
+                <button>Ver más</button>
+                <button>Compartir</button>
+            </div>
+
+            <div class="foros-container">
+                <h3 style="margin-top: 0; padding-top: 10px;">Foros para Compartir Experiencias</h3>
+                <div class="botones-foro-grid">
+                    <a href="foro-espectros.html" class="foro-btn">Espectros</a>
+                    <a href="foro-monstruos.html" class="foro-btn">Monstruos</a>
+                    <a href="foro-criptidos.html" class="foro-btn">Críptidos</a>
+                    <a href="foro-brujas.html" class="foro-btn">Brujería</a>
+                    <a href="foro-demonios.html" class="foro-btn">Demonios</a>
+                    <a href="foro-avistamientos.html" class="foro-btn">Avistamientos</a>
+                    <a href="foro-objetos.html" class="foro-btn">Objetos</a>
+                    <a href="foro-lugares.html" class="foro-btn">Lugares</a>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            var dropdown = document.getElementById("filtroDropdown");
+            if (dropdown.style.display === "block") {
+                dropdown.style.display = "none";
+            } else {
+                dropdown.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>
